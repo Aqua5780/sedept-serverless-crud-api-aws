@@ -37,28 +37,6 @@ and Lambda sends execution logs to CloudWatch.
 
 The editable vector version is [docs/architecture.svg](docs/architecture.svg).
 
-## Repository structure
-
-```text
-serverless-crud-api/
-├── docs/
-│   ├── architecture.png
-│   └── architecture.svg
-├── test_events/
-│   ├── test-get-items.json
-│   ├── test-missing-fields.json
-│   └── test-not-found.json
-├── .gitignore
-├── README.md
-├── cleanup.sh
-├── lambda_function.py
-├── requirements.txt
-├── template.yaml
-├── tests/
-│   └── test_lambda_function.py
-└── verify.py
-```
-
 ## Data model
 
 Each DynamoDB item has a required string partition key, `id`, and the following
