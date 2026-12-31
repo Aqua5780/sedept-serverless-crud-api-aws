@@ -1,0 +1,16 @@
+{
+  "version": "2.0",
+  "routeKey": "PUT /items",
+  "rawPath": "/items",
+  "requestContext": {
+    "http": {
+      "method": "PUT",
+      "path": "/items"
+    }
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{\"id\":\"sample-item\",\"name\":\"Widget\"}",
+  "isBase64Encoded": false
+}

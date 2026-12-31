@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Serverless CRUD API architecture</title>
+  <desc id="description">A client calls API Gateway, which invokes a Python Lambda function. Lambda reads and writes DynamoDB. IAM controls permissions, and CloudWatch collects logs.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#17324d" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#42627d"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#1674b8"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #18344d; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #587086; }
+      .service { font: 700 19px Arial, sans-serif; fill: #18344d; }
+      .service-compact { font: 700 17px Arial, sans-serif; fill: #18344d; }
+      .detail { font: 400 14px Arial, sans-serif; fill: #486277; }
+      .small { font: 600 12px Arial, sans-serif; fill: #42627d; }
+      .box { stroke-width: 2; filter: url(#shadow); }
+      .flow { fill: none; stroke: #42627d; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="24" fill="url(#background)"/>
+  <text x="600" y="58" text-anchor="middle" class="title">Serverless CRUD API on AWS</text>
+  <text x="600" y="86" text-anchor="middle" class="subtitle">HTTP requests flow through managed, event-driven services</text>
+
+  <rect x="400" y="115" width="400" height="78" rx="16" fill="#ffffff" stroke="#91a8ba" class="box"/>
+  <circle cx="445" cy="154" r="20" fill="#eaf3fb"/>
+  <path d="M435 157c0-7 5-12 11-12s11 5 11 12v8h-22zM440 143l6-8 7 8" fill="none" stroke="#2878b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="151" class="service">Client</text>
+  <text x="485" y="174" class="detail">Browser, application, or curl</text>
+
+  <line x1="600" y1="195" x2="600" y2="235" class="flow"/>
+  <text x="615" y="220" class="small">HTTP request / response</text>
+
+  <rect x="360" y="245" width="480" height="100" rx="18" fill="#e8f4ff" stroke="#62a1d0" class="box"/>
+  <circle cx="410" cy="295" r="24" fill="#d2eaff"/>
+  <path d="M397 295h26M410 282v26M401 286l18 18M419 286l-18 18" stroke="#1674b8" stroke-width="2" stroke-linecap="round"/>
+  <text x="455" y="286" class="service">Amazon API Gateway</text>
+  <text x="455" y="311" class="detail">HTTP API • routing • CORS</text>
+
+  <line x1="600" y1="347" x2="600" y2="390" class="flow"/>
+  <text x="615" y="374" class="small">Lambda integration</text>
+
+  <rect x="360" y="400" width="480" height="110" rx="18" fill="#fff3df" stroke="#e0a344" class="box"/>
+  <circle cx="410" cy="455" r="24" fill="#ffe5ba"/>
+  <path d="M410 436l15 9v18l-15 9-15-9v-18zM410 445v18M395 445l15 9 15-9" fill="none" stroke="#ad6500" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="455" y="444" class="service">AWS Lambda</text>
+  <text x="455" y="470" class="detail">Python 3.13 • validate • CRUD logic</text>
+  <text x="455" y="490" class="detail">Boto3 DynamoDB resource</text>
+
+  <line x1="600" y1="512" x2="600" y2="555" class="flow"/>
+  <text x="615" y="540" class="small">Get / Put / Scan / Delete</text>
+
+  <rect x="360" y="565" width="480" height="95" rx="18" fill="#e9f8f2" stroke="#65b693" class="box"/>
+  <circle cx="410" cy="612" r="24" fill="#d3f0e2"/>
+  <path d="M398 600h24v24h-24zM403 605h14M403 611h14M403 617h9" fill="none" stroke="#25805a" stroke-width="2" stroke-linecap="round"/>
+  <text x="455" y="606" class="service">Amazon DynamoDB</text>
+  <text x="455" y="632" class="detail">http-crud-tutorial-items • partition key: id (String)</text>
+
+  <rect x="48" y="300" width="240" height="150" rx="18" fill="#f1edff" stroke="#9b88d1" class="box"/>
+  <circle cx="91" cy="346" r="21" fill="#e1dafa"/>
+  <path d="M91 331l13 7v15l-13 7-13-7v-15zM85 346l4 4 8-9" fill="none" stroke="#654fa8" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="124" y="344" class="service">AWS IAM</text>
+  <text x="72" y="390" class="detail">Execution role grants the</text>
+  <text x="72" y="412" class="detail">Lambda scoped table access</text>
+  <text x="72" y="434" class="detail">and CloudWatch log access.</text>
+  <path d="M288 372 C320 372 324 445 355 445" fill="none" stroke="#8268c1" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+
+  <rect x="912" y="300" width="240" height="150" rx="18" fill="#fff0f0" stroke="#db8585" class="box"/>
+  <circle cx="955" cy="346" r="21" fill="#ffe0e0"/>
+  <path d="M944 355v-13h6v13M954 355v-20h6v20M964 355v-8h6v8" fill="none" stroke="#b94e4e" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="980" y="344" class="service-compact">Amazon CloudWatch</text>
+  <text x="936" y="390" class="detail">Lambda execution logs</text>
+  <text x="936" y="412" class="detail">and operational monitoring</text>
+  <path d="M840 446 C875 446 875 372 909 372" fill="none" stroke="#c66b6b" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowBlue)"/>
+</svg>

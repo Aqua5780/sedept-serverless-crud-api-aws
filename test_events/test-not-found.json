@@ -1,0 +1,15 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /items/{id}",
+  "rawPath": "/items/does-not-exist",
+  "pathParameters": {
+    "id": "does-not-exist"
+  },
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/items/does-not-exist"
+    }
+  },
+  "isBase64Encoded": false
+}
